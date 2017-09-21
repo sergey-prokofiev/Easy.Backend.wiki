@@ -4,7 +4,6 @@ The main idea of the library to create small, granular and stateless 'handlers' 
 This approach will allow to reuse handlers, (unit) test them easilly, and provide excellent flexibility for creating message handling pipelines.
 # Interfaces
 * [IHandler](Easy.Backend.Handlers.IHandler)  - base interface for all the handlers
-* IDispatcher - dispatches message to a correct handler
 * ChainedHandler - implements a chaine of responsibility pattern
 * ConcurrentHandler - handles a input by all predefined inner handlers concurrently
 * DispatchToSingleHandler - dispatches an input to the only handler seleceted by a hint to DI container 
