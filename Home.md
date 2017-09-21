@@ -1,3 +1,4 @@
 Welcome to the Easy.Backend wiki!
 Easy.Backend is a set of libraries, dedicated to provide an infrastructure background in typical business projects. Libraries might be used all together or separately. All libraries listed below are accessible as nuget packages with the same names.
 * [Easy.Backend.Wrappers](https://github.com/sergey-prokofiev/Easy.Backend/wiki/Easy.Backend.Wrappers) provide wrappers for widely used .NET framework's static methods and simplify creation of unit-testable components.
+* [Easy.Backend.Handlers](https://github.com/sergey-prokofiev/Easy.Backend/wiki/Easy.Backend.Handlers) provides   'message-handler' oriented infrastructure that simplifies development of backend applications that are targeted on  processing different types of input messages. 
