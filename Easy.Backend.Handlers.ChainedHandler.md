@@ -9,7 +9,7 @@ Implements a [chain of responsibility pattern](https://en.wikipedia.org/wiki/Cha
         public string Handle(Uri input, CancellationTokenExecutionContext context)
         {
             var json = _httpClient.Download(Uri);
-            return entity;
+            return json;
         }
     }
 
@@ -17,7 +17,8 @@ Implements a [chain of responsibility pattern](https://en.wikipedia.org/wiki/Cha
     {
         public string Handle(Uri input, CancellationTokenExecutionContext context)
         {
-            var entity = JsonConvert.DeserializeObject<MyEntity>(json);
+            var entity = JsonConvert.DeserializeObject<MyEntity>(input);
+            return entity;
         }
     }
 
@@ -35,7 +36,7 @@ Implements a [chain of responsibility pattern](https://en.wikipedia.org/wiki/Cha
         container.RegisterType<DownloadJsonHandler>();
         container.RegisterType<DeserializeHandler>();
         container.RegisterType<InsertToDBHandler>();
-        container.RegisterType<IDiispatcher, Dispatcher>();
+        container.RegisterType<IDispatcher, Dispatcher>();
         container.RegisterType<ChainedHandler<Uri, EmptyObject, Context>>(
             new InjectionFactory(c =>
                         new CompositeHandler<Uri, string, MyEntity, EmptyObject>(
