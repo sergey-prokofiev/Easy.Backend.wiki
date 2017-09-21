@@ -15,5 +15,5 @@ The following interfaces are provided:
 
 # Usage
 * reference [library](https://www.nuget.org/packages/Easy.Backend.Wrappers/) in your project
-* register dependencies in your DI container. Mass registration of assembly's all types is usually supported in most popular containers. For example Unity suggests (register by convention)[https://msdn.microsoft.com/en-us/library/dn178463.aspx#sec23] feature
+* register dependencies in your DI container. Mass registration of assembly's all types is usually supported in most popular containers. For example Unity suggests [register by convention](https://msdn.microsoft.com/en-us/library/dn178463.aspx#sec23) feature
 * Inject interfaces into your classes and mock it in your unit tests. 
