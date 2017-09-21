@@ -11,12 +11,12 @@ If a handler should return nothing, use EmptyObject as an output.
 
 # Usage sample
 
-		private class IncrementHandler : IHandler<int, int, CancellationTokenExecutionContext>
+	private class IncrementHandler : IHandler<int, int, CancellationTokenExecutionContext>
+	{
+		public int Handle(int input, CancellationTokenExecutionContext context)
 		{
-			public int Handle(int input, CancellationTokenExecutionContext context)
-			{
-				return input + 1;
-			}
+			return input + 1;
 		}
+	}
 
 This class just increment input and return it.
