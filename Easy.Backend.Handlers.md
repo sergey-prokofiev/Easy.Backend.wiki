@@ -10,9 +10,12 @@ This approach will allow to reuse handlers, (unit) test them easilly, and provid
 * DispatchToSingleHandler - dispatches an input to the only handler seleceted by a hint to DI container 
 * DispatchesToAllHandler - dispatches an input to all suitable handlers registered in DI contaner
 * IDispatcher - finds a handler for an input and handles it
-and there are some 'helper' classes:
+
+And there are some 'helper' classes:
+
 * EmptyObject - just an empty object to identify that nothing is returned by a handler. Just a 'void' analogue. Usually last handler in a pipeline return EmptyObject.
 * IMetricAggregator - collects metrics on inputs handling to monitor service status
+* IExecutionContext - provides a context for message handling
 
 #Usage
 * Reference [Easy.Backend.Handlers](https://www.nuget.org/packages/Easy.Backend.Handlers/) package
