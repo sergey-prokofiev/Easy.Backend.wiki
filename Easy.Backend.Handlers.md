@@ -3,7 +3,7 @@ Primary focus of this library are backend applications that handle incoming mess
 The main idea of the library to create small, granular and stateless 'handlers' for each step(pull, deserialize, save to DB etc.) that transforms input message to output one. And then all these handlers might be combined into a pipeline basing on business logic. Some mostly used patterns (chain of responsibility, concurrent processing of a message by different handlers etc. are implemented in the library.
 This approach will allow to reuse handlers, (unit) test them easilly, and provide excellent flexibility for creating message handling pipelines.
 # Interfaces
-* IHandler  - base interface for all the handlers
+* [IHandler](Easy.Backend.Handlers.IHandler)  - base interface for all the handlers
 * IDispatcher - dispatches message to a correct handler
 * ChainedHandler - implements a chaine of responsibility pattern
 * ConcurrentHandler - handles a input by all predefined inner handlers concurrently
