@@ -3,7 +3,7 @@
 Implements a [chain of responsibility pattern](https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern) using compile-time binding. So having a number of small and easy handlers it is possible to mix them in any way. Chains with up to 7 links are supported.
  
 # Usage sample
-
+```C#
     public class DownloadJsonHandler : IHandler<Uri, string, CancellationTokenExecutionContext>
     {
         public string Handle(Uri input, CancellationTokenExecutionContext context)
@@ -50,3 +50,4 @@ Implements a [chain of responsibility pattern](https://en.wikipedia.org/wiki/Cha
     {
         dispatcher.DispatchToHandler(uri, context);
     }
+```
