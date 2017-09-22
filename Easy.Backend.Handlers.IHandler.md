@@ -10,7 +10,7 @@ Handler of some input. Takes input and context and convert it to output. It is a
 If a handler should return nothing, use EmptyObject as an output.
 
 # Usage sample
-```
+```C#
 private class IncrementHandler : IHandler<int, int, CancellationTokenExecutionContext>
 {
 	public int Handle(int input, CancellationTokenExecutionContext context)
