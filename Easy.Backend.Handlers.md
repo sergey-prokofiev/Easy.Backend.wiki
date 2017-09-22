@@ -6,15 +6,15 @@ This approach will allow to reuse handlers, (unit) test them easilly, and provid
 * [IHandler](Easy.Backend.Handlers.IHandler)  - base interface for all the handlers
 * [ChainedHandler](https://github.com/sergey-prokofiev/Easy.Backend/wiki/Easy.Backend.Handlers.ChainedHandler) - implements a chaine of responsibility pattern
 * [ConcurrentHandler](Easy.Backend.Handlers.ConcurrentHandler) - handles a input by all predefined inner handlers concurrently
-* DispatchToSingleHandler - dispatches an input to the only handler selected by a hint to DI container 
+* [DispatchToSingleHandler](Easy.Backend.Handlers.DispatchToSingleHandler) - dispatches an input to the only handler selected by a hint to DI container 
 * DispatchesToAllHandler - dispatches an input to all suitable handlers registered in DI contaner
-* IDispatcher - finds a handler for an input and handles it
 
 And there are some 'helper' classes:
 
 * EmptyObject - just an empty object to identify that nothing is returned by a handler. Just a 'void' analogue. Usually last handler in a pipeline return EmptyObject.
 * IMetricAggregator - collects metrics on inputs handling to monitor service status
 * IExecutionContext - provides a context for message handling
+* IDispatcher - finds a handler for an input and handles it
 
 #Usage
 * Reference [Easy.Backend.Handlers](https://www.nuget.org/packages/Easy.Backend.Handlers/) package
