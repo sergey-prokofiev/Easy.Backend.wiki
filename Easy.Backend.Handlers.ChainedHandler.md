@@ -37,9 +37,9 @@ Implements a [chain of responsibility pattern](https://en.wikipedia.org/wiki/Cha
         container.RegisterType<DeserializeHandler>();
         container.RegisterType<InsertToDBHandler>();
         container.RegisterType<IDispatcher, Dispatcher>();
-        container.RegisterType<ChainedHandler<Uri, EmptyObject, Context>>(
+        container.RegisterType<IHandler<Uri, EmptyObject, Context>>(
             new InjectionFactory(c =>
-                        new CompositeHandler<Uri, string, MyEntity, EmptyObject>(
+                        new ChainedHandler<Uri, string, MyEntity, EmptyObject, Context>(
                             container.Resolve<DownloadJsonHandler>(),
                             container.Resolve<DeserializeHandler>(),
                             container.Resolve<InsertToDBHandler>()));
