@@ -3,36 +3,36 @@ This handler wraps IDispatcher.DispatchToAllHandlers call. It is needed if in th
 
 # Usage sample
 ```C#
-    class ChargeUserHandler: IHandler<Order, EmptyObject, CancellationTokenExecutionContext>
+class ChargeUserHandler: IHandler<Order, EmptyObject, CancellationTokenExecutionContext>
+{
+
+}
+
+class LockItemsHandler: IHandler<Order, EmptyObject, CancellationTokenExecutionContext>
+{
+
+}
+
+class NotifyUserHandler: IHandler<Order, EmptyObject, CancellationTokenExecutionContext>
+{
+
+}
+
+class OrderHandler:IHanlder<Order, EmptyObject, CancellationTokenExecutionContext>
+{
+
+    public EmptyObject Handle(Uri input, CancellationTokenExecutionContext context)
     {
-
+        var handler = new DispatchesToAllHandler<string, CancellationTokenExecutionContext>();
+        handler.Handle(json, context)
     }
+}
 
-    class LockItemsHandler: IHandler<Order, EmptyObject, CancellationTokenExecutionContext>
-    {
-
-    }
-
-    class NotifyUserHandler: IHandler<Order, EmptyObject, CancellationTokenExecutionContext>
-    {
-
-    }
-
-    class OrderHandler:IHanlder<Order, EmptyObject, CancellationTokenExecutionContext>
-    {
-
-        public EmptyObject Handle(Uri input, CancellationTokenExecutionContext context)
-        {
-            var handler = new DispatchesToAllHandler<string, CancellationTokenExecutionContext>();
-            handler.Handle(json, context)
-        }
-    }
-
-    void InitDI()
-    {
-        container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, ChargeUserHandler, "Charge user">();
-        container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, LockItemsHandler, "Lock Items">();
-        container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, NotifyUserHandler, "Notify User">();
-        container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, OrderHandler>();
-    }
+void InitDI()
+{
+    container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, ChargeUserHandler, "Charge user">();
+    container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, LockItemsHandler, "Lock Items">();
+    container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, NotifyUserHandler, "Notify User">();
+    container.RegisterType<IHandler<Order, EmptyObject, CancellationTokenExecutionContext>, OrderHandler>();
+}
 ```
